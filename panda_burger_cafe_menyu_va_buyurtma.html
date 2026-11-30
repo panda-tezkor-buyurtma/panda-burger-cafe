@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panda Burger Cafe — Menyu va Buyurtma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e31837;
+            --primary-dark: #b8122b;
+            --panda-yellow: #f5b700;
+            --panda-dark: #18181b;
+            --bg: #f4f5f7;
+            --card: #ffffff;
+            --text: #18181b;
+            --gray: #666c7a;
+            --green: #00a859;
+            --blue: #0055d4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 102px;
+        }
+
+        /* Sticky Header */
+        header {
+            background: var(--panda-dark);
+            color: #fff;
+            padding: 12px 18px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+            border-bottom: 3px solid var(--panda-yellow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panda-logo-svg {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--panda-yellow);
+            padding: 4px;
+            box-shadow: 0 3px 10px rgba(245, 183, 0, 0.35);
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo span {
+            color: var(--panda-yellow);
+        }
+
+        .sub-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 3px;
+        }
+
+        .live-clock {
+            font-size: 11px;
+            color: #d4d4d8;
+            font-weight: 600;
+        }
+
+        .sync-pill {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(245, 183, 0, 0.18);
+            color: var(--panda-yellow);
+            border: 1px solid rgba(245, 183, 0, 0.45);
+        }
+
+        .sync-pill.live {
+            background: rgba(0, 168, 89, 0.2);
+            color: #5eead4;
+            border-color: rgba(94, 234, 212, 0.45);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .call-btn {
+            background: var(--green);
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 13px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 12px;
+            transition: transform 0.15s ease;
+        }
+
+        .call-btn:active {
+            transform: scale(0.97);
+        }
+
+        .admin-toggle {
+            background: var(--panda-yellow);
+            color: var(--panda-dark);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .admin-toggle:active {
+            transform: scale(0.97);
+        }
+
+        /* Hero Banner */
+        .menu-hero {
+            background: linear-gradient(120deg, var(--panda-yellow) 0%, #ffcf33 58%, var(--panda-dark) 58%, var(--panda-dark) 100%);
+            padding: 16px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-left h1 {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--panda-dark);
+            text-transform: uppercase;
+        }
+
+        .hero-left p {
+            font-size: 12px;
+            font-weight: 700;
+            color: #27272a;
+            margin-top: 2px;
+        }
+
+        .hero-right {
+            color: var(--panda-yellow);
+            font-weight: 900;
+            font-size: 18px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 9px;
+            overflow-x: auto;
+            padding: 14px 18px;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-btn {
+            background: var(--card);
+            border: 1.5px solid #e5e7eb;
+            padding: 9px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .cat-btn.active {
+            background: var(--panda-dark);
+            color: var(--panda-yellow);
+            border-color: var(--panda-dark);
+        }
+
+        /* Menu Grid */
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            gap: 16px;
+        }
+
+        .food-card {
+            background: var(--card);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--panda-yellow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .food-card.stopped {
+            opacity: 0.62;
+            filter: grayscale(0.85);
+        }
+
+        .stop-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #18181b;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .food-img {
+            width: 100%;
+            height: 162px;
+            object-fit: cover;
+            background: #eceef2;
+            display: block;
+        }
+
+        .food-info {
+            padding: 14px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .food-cat-tag {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        .food-title {
+            font-size: 16px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .food-desc {
+            font-size: 12px;
+            color: var(--gray);
+            margin-bottom: 12px;
+            line-height: 1.35;
+        }
+
+        .food-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .food-price {
+            font-size: 15px;
+            font-weight: 900;
+        }
+
+        .add-btn {
+            background: var(--panda-dark);
+            color: #fff;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .add-btn:hover:not(:disabled) {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .add-btn:disabled {
+            cursor: not-allowed;
+            background: #e0e0e0;
+            color: #888;
+        }
+
+        /* Floating Cart Bar */
+        .cart-bar {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 560px;
+            background: var(--primary);
+            color: #fff;
+            padding: 15px 22px;
+            border-radius: 50px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(227, 24, 55, 0.35);
+            cursor: pointer;
+            z-index: 99;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.58);
+            z-index: 200;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card);
+            width: 100%;
+            max-width: 720px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border-radius: 24px 24px 0 0;
+            padding: 22px;
+        }
+
+        @media (min-width: 650px) {
+            .modal {
+                align-items: center;
+            }
+            .modal-content {
+                border-radius: 24px;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            position: sticky;
+            top: -22px;
+            background: var(--card);
+            padding: 6px 0 12px;
+            z-index: 10;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .close-btn {
+            background: #f0f0f0;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .option-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .opt-card {
+            border: 1.5px solid #e2e5ec;
+            border-radius: 14px;
+            padding: 12px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px;
+            background: #fafafa;
+        }
+
+        .opt-card.active {
+            border-color: var(--primary);
+            background: #fff5f7;
+            color: var(--primary);
+        }
+
+        .opt-sub {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--green);
+            margin-top: 3px;
+        }
+
+        .card-box {
+            display: none;
+            background: #f0f6ff;
+            border: 1.5px solid #b6d4fe;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .card-box.show {
+            display: block;
+        }
+
+        .card-num {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--blue);
+            margin: 6px 0;
+        }
+
+        .copy-btn {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f4f5f7;
+            padding: 5px 10px;
+            border-radius: 50px;
+        }
+
+        .qty-btn {
+            border: none;
+            background: none;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px 14px;
+            margin-bottom: 10px;
+            border: 1px solid #d5d9e2;
+            border-radius: 12px;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .secondary-btn {
+            background: var(--panda-dark);
+            color: var(--panda-yellow);
+            border: none;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+            padding-bottom: 4px;
+        }
+
+        .tab-btn {
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            background: #f8f9fa;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: var(--text);
+            color: #fff;
+            border-color: var(--text);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-box {
+            background: #f8f9fb;
+            border: 1px solid #e7eaf0;
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        .stat-val {
+            font-size: 16px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .admin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #f9f9fb;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-stop {
+            background: #ffe5e5;
+            color: #d00;
+        }
+
+        .btn-stop.active {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .btn-edit {
+            background: #e5f0ff;
+            color: var(--blue);
+        }
+
+        .btn-del {
+            background: #333;
+            color: #fff;
+        }
+
+        .low-stock {
+            color: #d00;
+            font-weight: 800;
+        }
+
+        .good-stock {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* Toast Banner */
+        .toast {
+            position: fixed;
+            top: 76px;
+            right: 18px;
+            max-width: 340px;
+            background: var(--panda-dark);
+            color: #fff;
+            border-left: 4px solid var(--panda-yellow);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+            z-index: 300;
+            display: none;
+        }
+
+        .toast.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-wrap">
+            <!-- Panda Logotipi -->
+            <svg class="panda-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Panda logotipi">
+                <circle cx="17" cy="17" r="9" fill="#18181b"/>
+                <circle cx="47" cy="17" r="9" fill="#18181b"/>
+                <ellipse cx="32" cy="36" rx="22" ry="19" fill="#ffffff" stroke="#18181b" stroke-width="3"/>
+                <ellipse cx="23" cy="34" rx="6.5" ry="8" transform="rotate(-18 23 34)" fill="#18181b"/>
+                <ellipse cx="41" cy="34" rx="6.5" ry="8" transform="rotate(18 41 34)" fill="#18181b"/>
+                <circle cx="24" cy="33" r="2.2" fill="#ffffff"/>
+                <circle cx="40" cy="33" r="2.2" fill="#ffffff"/>
+                <ellipse cx="32" cy="41" rx="4.2" ry="2.8" fill="#18181b"/>
+                <path d="M27 46C29 48.5 35 48.5 37 46" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div>
+                <div class="logo">Panda <span>Burger Cafe</span></div>
+                <div class="sub-meta">
+                    <span class="live-clock" id="liveClock">Sana va vaqt yuklanmoqda...</span>
+                    <span class="sync-pill" id="syncStatus">⏳ Baza ulanmoqda...</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="tel:+998939757242" class="call-btn">📞 Bog'lanish</a>
+            <button class="admin-toggle" onclick="openAdminAuth()">⚙️ Admin</button>
+        </div>
+    </header>
+
+    <div class="toast" id="toastBanner"></div>
+
+    <div class="menu-hero">
+        <div class="hero-left">
+            <h1>Panda Burger Cafe Menyu</h1>
+            <p>Dastavka bepul • Naqd va Click to'lov • +998 93 975 72 42</p>
+        </div>
+        <div class="hero-right">PANDA MENU</div>
+    </div>
+
+    <div class="categories" id="categoryBar">
+        <button class="cat-btn active" onclick="filterCategory('Barchasi', this)">Barchasi</button>
+        <button class="cat-btn" onclick="filterCategory('Burgerlar', this)">🍔 Burgerlar</button>
+        <button class="cat-btn" onclick="filterCategory('Pitsalar', this)">🍕 Pitsalar</button>
+        <button class="cat-btn" onclick="filterCategory('Lavash & Hot-dog', this)">🌯 Lavash & Hot-dog</button>
+        <button class="cat-btn" onclick="filterCategory('Snack', this)">🍟 Fri & Qanot</button>
+        <button class="cat-btn" onclick="filterCategory('Ichimliklar', this)">🥤 Ichimliklar</button>
+    </div>
+
+    <div class="container">
+        <div class="menu-grid" id="menuGrid">
+            <p style="text-align:center; grid-column: 1/-1; padding: 40px;">Menyu yuklanmoqda...</p>
+        </div>
+    </div>
+
+    <!-- Savatcha tugmasi -->
+    <div class="cart-bar" id="cartBar" onclick="openModal('cartModal')">
+        <span id="cartCount">0 ta mahsulot</span>
+        <span>Buyurtmani rasmiylashtirish →</span>
+        <span id="cartTotal">0 so'm</span>
+    </div>
+
+    <!-- Savatcha va Buyurtma Modali -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Savatcha va Buyurtma</h2>
+                <button class="close-btn" onclick="closeModal('cartModal')">×</button>
+            </div>
+            <div id="cartItemsList"></div>
+
+            <div style="margin-top: 16px;">
+                <label style="font-size:13px; font-weight:700; display:block; margin-bottom:6px;">Buyurtmani olish usuli:</label>
+                <div class="option-group">
+                    <div class="opt-card active" id="optDelivery" onclick="selectDelivery('Dastavka')">
+                        🚚 Dastavka
+                        <span class="opt-sub">Bepul yetkazib berish</span>
+                    </div>
+                    <div class="opt-card" id="optPickup" onclick="selectDelivery('Olib ketish')">
+                        🏃 Olib ketish
+                        <span class="opt-sub">Kafedan o'zi olish</span>
+                    </div>
+                </div>
+
+                <label style="font-size:13px; font-weight:700; display:block; margin-bottom:6px;">To'lov usuli:</label>
+                <div class="option-group">
+                    <div class="opt-card active" id="payCash" onclick="selectPayment('Naqd')">
+                        💵 Naqd pul
+                    </div>
+                    <div class="opt-card" id="payClick" onclick="selectPayment('Click')">
+                        💳 Karta / Click
+                    </div>
+                </div>
+
+                <div class="card-box" id="clickCardBox">
+                    <div style="font-size:12px; font-weight:700; color:#1e3a8a;">Click / Karta orqali to'lov (Admin tekshiradi):</div>
+                    <div class="card-num" id="cardNumberText">9860 0201 3042 9374</div>
+                    <div style="font-size:13px; font-weight:700;">Egasi: JOBIRXON EGAMBERDIYEV</div>
+                    <button type="button" class="copy-btn" onclick="copyCardNumber()">📋 Karta raqamni nusxalash</button>
+                </div>
+
+                <input type="text" id="custName" placeholder="Ismingiz" required>
+                <input type="tel" id="custPhone" placeholder="Telefon raqamingiz (+998...)" required>
+                <input type="text" id="custAddress" placeholder="Manzil / Mo'ljal (Olib ketish bo'lsa 'Kafedan' deb yozing)" required>
+
+                <button class="submit-btn" id="submitOrderBtn" onclick="submitOrder()">
+                    Buyurtma berish — <span id="modalTotal">0</span> so'm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modali -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Panda Burger Admin</h2>
+                <button class="close-btn" onclick="closeModal('adminModal')">×</button>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchAdminTab('financeTab', this)">📊 Hisob-kitob</button>
+                <button class="tab-btn" onclick="switchAdminTab('menuTab', this)">🍔 Menyu & Stop</button>
+                <button class="tab-btn" onclick="switchAdminTab('warehouseTab', this)">📦 Ombor</button>
+                <button class="tab-btn" onclick="switchAdminTab('ordersTab', this)">🧾 Buyurtmalar</button>
+            </div>
+
+            <!-- 1. HISOB-KITOB VA RASXOD -->
+            <div class="tab-panel active" id="financeTab">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Jami savdo</div>
+                        <div class="stat-val" id="statTotalSales">0 so'm</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">💵 Naqd savdo</div>
+                        <div class="stat-val" id="statCashSales">0 so'm</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">💳 Click savdo</div>
+                        <div class="stat-val" id="statClickSales">0 so'm</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">📉 Rasxodlar</div>
+                        <div class="stat-val" id="statExpenses" style="color:#d00;">0 so'm</div>
+                    </div>
+                    <div class="stat-box" style="grid-column: 1 / -1; background:#eefbf3; border-color:#b7ebc6;">
+                        <div class="stat-label">💎 Sof foyda (Savdo − Rasxod)</div>
+                        <div class="stat-val" id="statNetProfit" style="color:var(--green); font-size:20px;">0 so'm</div>
+                    </div>
+                </div>
+
+                <div style="background:#f4f5f7; padding:14px; border-radius:16px; margin-bottom:14px;">
+                    <h4 style="margin-bottom:8px;">+ Yangi rasxod qo'shish</h4>
+                    <input type="text" id="expTitle" placeholder="Rasxod sababi (masalan: Go'sht, Yog', Paket)">
+                    <input type="number" id="expAmount" placeholder="Summasi (so'mda)">
+                    <button class="submit-btn" style="padding:10px;" onclick="addExpense()">Rasxodni saqlash</button>
+                </div>
+
+                <h4 style="margin-bottom:8px;">Kiritilgan rasxodlar</h4>
+                <div id="expensesList"></div>
+            </div>
+
+            <!-- 2. MENYU VA STOP -->
+            <div class="tab-panel" id="menuTab">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                    <span style="font-size:12px; color:#555; font-weight:700;">Menyuni tiklash yoki qo'shimcha taomlar yuklash:</span>
+                    <button type="button" class="secondary-btn" onclick="restoreDefaultMenu()">🔄 Standart menyuni tiklash</button>
+                </div>
+
+                <div style="background:#f4f5f7; padding:14px; border-radius:16px; margin-bottom:16px;">
+                    <h4 style="margin-bottom:8px;">+ Yangi taom qo'shish</h4>
+                    <input type="text" id="newTitle" placeholder="Taom nomi">
+                    <input type="number" id="newPrice" placeholder="Narxi (so'mda)">
+                    <select id="newCat">
+                        <option value="Burgerlar">Burgerlar</option>
+                        <option value="Pitsalar">Pitsalar</option>
+                        <option value="Lavash & Hot-dog">Lavash & Hot-dog</option>
+                        <option value="Snack">Snack (Fri & Qanot)</option>
+                        <option value="Ichimliklar">Ichimliklar</option>
+                    </select>
+                    <select id="newInvItem">
+                        <option value="">-- Ombordagi mahsulotga bog'lash (ixtiyoriy) --</option>
+                    </select>
+                    <input type="number" id="newInvDeduct" placeholder="1 ta taomga ombordan ketadigan miqdor" value="1">
+                    <input type="text" id="newDesc" placeholder="Tarkibi (qisqacha)">
+                    <input type="text" id="newImg" placeholder="Rasm havolasi (URL) - ixtiyoriy">
+                    <button class="submit-btn" style="padding:10px;" onclick="addNewFood()">Taomni qo'shish</button>
+                </div>
+
+                <h4 style="margin-bottom:8px;">Mavjud taomlar (Narx, Nom, Rasm, Stop)</h4>
+                <div id="adminFoodList"></div>
+            </div>
+
+            <!-- 3. OMBOR -->
+            <div class="tab-panel" id="warehouseTab">
+                <div style="background:#f4f5f7; padding:14px; border-radius:16px; margin-bottom:16px;">
+                    <h4 style="margin-bottom:8px;">+ Omborga mahsulot qo'shish</h4>
+                    <input type="text" id="invName" placeholder="Mahsulot nomi (masalan: Go'sht, Pitsa xamiri, Lavash)">
+                    <input type="number" id="invQty" placeholder="Boshlang'ich miqdori">
+                    <input type="text" id="invUnit" placeholder="Birligi (dona, kg, litr)" value="dona">
+                    <button class="submit-btn" style="padding:10px;" onclick="addInventoryItem()">Omborga qo'shish</button>
+                </div>
+
+                <h4 style="margin-bottom:8px;">Ombor qoldig'i</h4>
+                <div id="warehouseList"></div>
+            </div>
+
+            <!-- 4. BUYURTMALAR -->
+            <div class="tab-panel" id="ordersTab">
+                <h4 style="margin-bottom:8px;">Kelgan buyurtmalar</h4>
+                <div id="adminOrdersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            getDocs,
+            onSnapshot,
+            doc,
+            updateDoc,
+            deleteDoc,
+            query,
+            orderBy
+        } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+        // 1. FIREBASE SOZLAMALARI
+        const firebaseConfig = {
+            apiKey: "AIzaSyA1PLwCSPQhiUSxGSv5iKc6FXN_yOqjjxQ",
+            authDomain: "panda-burger-cafe-72df0.firebaseapp.com",
+            projectId: "panda-burger-cafe-72df0",
+            storageBucket: "panda-burger-cafe-72df0.firebasestorage.app",
+            messagingSenderId: "428785441040",
+            appId: "1:428785441040:web:469673d1bb56a55e0aed95",
+            measurementId: "G-3209VV9VRK"
+        };
+
+        // 2. TELEGRAM BOT SOZLAMALARI
+        const TELEGRAM_BOT_TOKEN = "9205309483:AAFxPpv7Lc9WBGCbTTEOMMcErnBB7epqYgA";
+        const TELEGRAM_CHAT_ID = "8787865123";
+
+        const ADMIN_PASS = "0000";
+
+        // Taom rasmlari va xavfsiz fallback rasm
+        const IMG_BURGER = "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80";
+        const IMG_DONAR = "https://images.unsplash.com/photo-1550547660-d9350fc64833?w=600&q=80";
+        const IMG_PIZZA = "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80";
+        const IMG_PEPPERONI = "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&q=80";
+        const IMG_LAVASH = "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80";
+        const IMG_HOTDOG = "https://images.unsplash.com/photo-1612392062126-2dd1527042c0?w=600&q=80";
+        const IMG_SNACK = "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80";
+        const IMG_WINGS = "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=600&q=80";
+
+        // Barcha menyu taomlari (narxlari 0 — admin paneldan oson tahrirlanadi)
+        const INITIAL_MENU = [
+            { title: "BURGER", price: 0, category: "Burgerlar", desc: "Panda Burger — narxini admin paneldan kiriting", img: IMG_BURGER, stopped: false },
+            { title: "ZINGER", price: 0, category: "Burgerlar", desc: "Qarsildoq tovuqli burger — narxini admin paneldan kiriting", img: IMG_BURGER, stopped: false },
+            { title: "LONGER", price: 0, category: "Burgerlar", desc: "Uzunchoq burger — narxini admin paneldan kiriting", img: IMG_DONAR, stopped: false },
+
+            { title: "PITSA ALFREDO", price: 0, category: "Pitsalar", desc: "Panda pitsa menyusi", img: IMG_PIZZA, stopped: false },
+            { title: "PANDA ASSORTI", price: 0, category: "Pitsalar", desc: "Panda pitsa menyusi", img: IMG_PIZZA, stopped: false },
+            { title: "PITSA XALAPENYO", price: 0, category: "Pitsalar", desc: "Panda pitsa menyusi", img: IMG_PEPPERONI, stopped: false },
+            { title: "PITSA AMERIKANO", price: 0, category: "Pitsalar", desc: "Panda pitsa menyusi", img: IMG_PIZZA, stopped: false },
+            { title: "PEPERONI", price: 0, category: "Pitsalar", desc: "Panda pitsa menyusi", img: IMG_PEPPERONI, stopped: false },
+            { title: "GO'SHTLI PITSA", price: 0, category: "Pitsalar", desc: "Panda pitsa menyusi", img: IMG_PEPPERONI, stopped: false },
+            { title: "PITSA KAZI", price: 0, category: "Pitsalar", desc: "Panda pitsa menyusi", img: IMG_PIZZA, stopped: false },
+            { title: "PITSA MIKS", price: 0, category: "Pitsalar", desc: "Panda pitsa menyusi", img: IMG_PIZZA, stopped: false },
+
+            { title: "LAVASH", price: 0, category: "Lavash & Hot-dog", desc: "Panda lavash menyusi", img: IMG_LAVASH, stopped: false },
+            { title: "TOVUQLI LAVASH", price: 0, category: "Lavash & Hot-dog", desc: "Panda lavash menyusi", img: IMG_LAVASH, stopped: false },
+            { title: "TANDIR LAVASH", price: 0, category: "Lavash & Hot-dog", desc: "Panda lavash menyusi", img: IMG_LAVASH, stopped: false },
+            { title: "TOVUQLI TANDIR LAVASH", price: 0, category: "Lavash & Hot-dog", desc: "Panda lavash menyusi", img: IMG_LAVASH, stopped: false },
+            { title: "TWISTER", price: 0, category: "Lavash & Hot-dog", desc: "Panda menyusi", img: IMG_LAVASH, stopped: false },
+            { title: "DONAR", price: 0, category: "Lavash & Hot-dog", desc: "Panda donar menyusi", img: IMG_DONAR, stopped: false },
+            { title: "DONAR KEBAB", price: 0, category: "Lavash & Hot-dog", desc: "Panda donar kebab menyusi", img: IMG_DONAR, stopped: false },
+            { title: "HOT DOG", price: 0, category: "Lavash & Hot-dog", desc: "Panda hot-dog menyusi", img: IMG_HOTDOG, stopped: false },
+            { title: "HOT DOG KOROLEVSKIY", price: 0, category: "Lavash & Hot-dog", desc: "Panda hot-dog menyusi", img: IMG_HOTDOG, stopped: false },
+            { title: "HAGGI", price: 0, category: "Lavash & Hot-dog", desc: "Panda haggi menyusi", img: IMG_HOTDOG, stopped: false },
+            { title: "BIG HAGGI", price: 0, category: "Lavash & Hot-dog", desc: "Panda big haggi menyusi", img: IMG_HOTDOG, stopped: false },
+
+            { title: "FRI", price: 0, category: "Snack", desc: "Kartoshka fri", img: IMG_SNACK, stopped: false },
+            { title: "QANOT", price: 0, category: "Snack", desc: "Qarsildoq qanotchalar", img: IMG_WINGS, stopped: false },
+            { title: "STRIPS", price: 0, category: "Snack", desc: "Qarsildoq strips", img: IMG_WINGS, stopped: false }
+        ];
+
+        // Lokal xotira kalitlari (Firestore ulanmaganda yoki vaqtincha uzilganda ishlaydi)
+        const LS_KEYS = {
+            menu: "panda_burger_menu_v1",
+            orders: "panda_burger_orders_v1",
+            inventory: "panda_burger_inventory_v1",
+            expenses: "panda_burger_expenses_v1"
+        };
+
+        let db = null;
+        let menuCol = null;
+        let ordersCol = null;
+        let invCol = null;
+        let expCol = null;
+        let firestoreConnected = false;
+
+        let allFoods = [];
+        let allOrders = [];
+        let allInventory = [];
+        let allExpenses = [];
+        let currentCategory = 'Barchasi';
+        let cart = {};
+        let selectedDelivery = 'Dastavka';
+        let selectedPayment = 'Naqd';
+        let toastTimer = null;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastBanner');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        function setSyncPill(isLive, labelText) {
+            const el = document.getElementById('syncStatus');
+            el.classList.toggle('live', Boolean(isLive));
+            el.innerText = labelText;
+        }
+
+        function readLocal(key, fallback = []) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function writeLocal(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {
+                console.warn("localStorage yozishda xato:", e);
+            }
+        }
+
+        // Darhol lokal menyuni yuklash (baza javobini kutmasdan sahifa bo'sh qolmasligi uchun)
+        function hydrateFromLocal() {
+            const savedMenu = readLocal(LS_KEYS.menu, null);
+            if (!savedMenu || !savedMenu.length) {
+                const seeded = INITIAL_MENU.map((item, idx) => ({
+                    ...item,
+                    id: `local_menu_${idx + 1}_${Date.now()}`
+                }));
+                allFoods = seeded;
+                writeLocal(LS_KEYS.menu, seeded);
+            } else {
+                allFoods = savedMenu;
+            }
+
+            allOrders = readLocal(LS_KEYS.orders, []);
+            allInventory = readLocal(LS_KEYS.inventory, []);
+            allExpenses = readLocal(LS_KEYS.expenses, []);
+
+            renderMenu();
+            renderAdminFoodList();
+            renderWarehouseList();
+            populateFoodInvSelect();
+            renderOrdersList();
+            renderExpensesList();
+            recalculateFinance();
+        }
+
+        // REAL VAQT SOATI
+        function updateClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('uz-UZ', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const timeStr = now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('liveClock').innerText = `🕒 ${dateStr} | ${timeStr}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Firebase Firestore'ni ulash va real-time tinglash
+        function initFirebaseSync() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                menuCol = collection(db, "menu");
+                ordersCol = collection(db, "orders");
+                invCol = collection(db, "inventory");
+                expCol = collection(db, "expenses");
+
+                // Agar Firestore'dagi menu bo'sh bo'lsa, standart taomlarni yozish
+                getDocs(menuCol).then(async (snap) => {
+                    if (snap.empty) {
+                        for (const item of INITIAL_MENU) {
+                            await addDoc(menuCol, item);
+                        }
+                    }
+                }).catch((err) => {
+                    console.warn("Firestore initial check failed:", err);
+                });
+
+                onSnapshot(menuCol, (snap) => {
+                    firestoreConnected = true;
+                    setSyncPill(true, "🟢 Firestore Live");
+                    const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    if (docs.length > 0) {
+                        allFoods = docs;
+                        writeLocal(LS_KEYS.menu, allFoods);
+                        renderMenu();
+                        renderAdminFoodList();
+                    }
+                }, (err) => {
+                    console.warn("Menu snapshot error:", err);
+                    firestoreConnected = false;
+                    setSyncPill(false, "🟡 Lokal rejim (Firestore ruxsatini tekshiring)");
+                });
+
+                onSnapshot(invCol, (snap) => {
+                    allInventory = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    writeLocal(LS_KEYS.inventory, allInventory);
+                    renderWarehouseList();
+                    populateFoodInvSelect();
+                }, (err) => {
+                    console.warn("Inventory snapshot error:", err);
+                });
+
+                onSnapshot(query(ordersCol, orderBy("createdAt", "desc")), (snap) => {
+                    allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    writeLocal(LS_KEYS.orders, allOrders);
+                    renderOrdersList();
+                    recalculateFinance();
+                }, (err) => {
+                    console.warn("Orders snapshot error:", err);
+                });
+
+                onSnapshot(query(expCol, orderBy("createdAt", "desc")), (snap) => {
+                    allExpenses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    writeLocal(LS_KEYS.expenses, allExpenses);
+                    renderExpensesList();
+                    recalculateFinance();
+                }, (err) => {
+                    console.warn("Expenses snapshot error:", err);
+                });
+            } catch (e) {
+                console.warn("Firebase init fallback:", e);
+                firestoreConnected = false;
+                setSyncPill(false, "🟡 Lokal rejim");
+            }
+        }
+
+        // MENYU CHIZISH
+        window.renderMenu = function () {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+            const filtered = currentCategory === 'Barchasi'
+                ? allFoods
+                : allFoods.filter(f => f.category === currentCategory);
+
+            if (!filtered.length) {
+                grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; color:#888; padding:30px;">Bu bo\'limda hozircha taom yo\'q.</p>';
+                return;
+            }
+
+            filtered.forEach(food => {
+                const isStopped = food.stopped === true;
+                const imgUrl = food.img || IMG_BURGER;
+                grid.innerHTML += `
+                    <div class="food-card ${isStopped ? 'stopped' : ''}">
+                        ${isStopped ? '<div class="stop-badge">🚫 Stop taom</div>' : ''}
+                        <img src="${imgUrl}" class="food-img" alt="${food.title}" onerror="this.onerror=null;this.src='${IMG_BURGER}';">
+                        <div class="food-info">
+                            <div>
+                                <div class="food-cat-tag">${food.category || ''}</div>
+                                <div class="food-title">${food.title}</div>
+                                <div class="food-desc">${food.desc || ''}</div>
+                            </div>
+                            <div class="food-bottom">
+                                <div class="food-price">${Number(food.price || 0).toLocaleString()} so'm</div>
+                                <button class="add-btn" ${isStopped ? 'disabled' : ''} onclick="addToCart('${food.id}')">
+                                    ${isStopped ? 'Tugagan' : '+ Qo\'shish'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        };
+
+        window.filterCategory = function (cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenu();
+        };
+
+        // SAVATCHA, DASTAVKA VA TO'LOV TURI
+        window.selectDelivery = function (type) {
+            selectedDelivery = type;
+            document.getElementById('optDelivery').classList.toggle('active', type === 'Dastavka');
+            document.getElementById('optPickup').classList.toggle('active', type === 'Olib ketish');
+        };
+
+        window.selectPayment = function (method) {
+            selectedPayment = method;
+            document.getElementById('payCash').classList.toggle('active', method === 'Naqd');
+            document.getElementById('payClick').classList.toggle('active', method === 'Click');
+            document.getElementById('clickCardBox').classList.toggle('show', method === 'Click');
+        };
+
+        window.copyCardNumber = function () {
+            const cardNum = "9860020130429374";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(cardNum).catch(() => {});
+            }
+            const temp = document.createElement("textarea");
+            temp.value = cardNum;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand("copy");
+            } catch (e) {}
+            document.body.removeChild(temp);
+            showToast("✅ Karta raqami nusxalandi: 9860 0201 3042 9374");
+        };
+
+        window.addToCart = function (id) {
+            const food = allFoods.find(f => f.id === id);
+            if (!food || food.stopped) return;
+            cart[id] = cart[id]
+                ? { ...cart[id], qty: cart[id].qty + 1 }
+                : { ...food, qty: 1 };
+            updateCartUI();
+            showToast(`+ ${food.title} savatchaga qo'shildi`);
+        };
+
+        window.changeQty = function (id, delta) {
+            if (!cart[id]) return;
+            cart[id].qty += delta;
+            if (cart[id].qty <= 0) delete cart[id];
+            updateCartUI();
+            renderCartModal();
+        };
+
+        function updateCartUI() {
+            let count = 0;
+            let total = 0;
+            Object.values(cart).forEach(item => {
+                count += item.qty;
+                total += Number(item.price || 0) * item.qty;
+            });
+            const bar = document.getElementById('cartBar');
+            if (count > 0) {
+                bar.style.display = 'flex';
+                document.getElementById('cartCount').innerText = `${count} ta mahsulot`;
+                document.getElementById('cartTotal').innerText = `${total.toLocaleString()} so'm`;
+                document.getElementById('modalTotal').innerText = total.toLocaleString();
+            } else {
+                bar.style.display = 'none';
+                closeModal('cartModal');
+            }
+        }
+
+        function renderCartModal() {
+            const list = document.getElementById('cartItemsList');
+            list.innerHTML = '';
+            Object.values(cart).forEach(item => {
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <div style="font-weight:700;">${item.title}</div>
+                            <div style="font-size:12px; color:#666;">${(Number(item.price || 0) * item.qty).toLocaleString()} so'm</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        async function sendTelegramReceipt(orderData) {
+            if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+
+            const text =
+`🆕 <b>YANGI ZAKAZ — PANDA BURGER CAFE</b>
+🔢 <b>Zakaz raqami:</b> #${orderData.orderNumber}
+🕒 <b>Vaqti:</b> ${orderData.timeFormatted}
+
+👤 <b>Mijoz:</b> ${orderData.name}
+📞 <b>Telefon:</b> ${orderData.phone}
+📍 <b>Manzil:</b> ${orderData.address}
+🚚 <b>Olish turi:</b> ${orderData.deliveryType} (Bepul)
+💰 <b>To'lov turi:</b> ${orderData.paymentMethod}${orderData.paymentMethod === 'Click' ? '\n💳 <i>Click to\'lov — Admin tekshiradi</i>' : ''}
+
+🛒 <b>Buyurtma tarkibi:</b>
+${orderData.items}
+
+💵 <b>Jami summa:</b> <b>${Number(orderData.total).toLocaleString()} so'm</b>`;
+
+            try {
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text,
+                        parse_mode: "HTML"
+                    })
+                });
+            } catch (e) {
+                console.warn("Telegramga yuborishda xatolik:", e);
+            }
+        }
+
+        window.submitOrder = async function () {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+
+            if (!name || !phone || !address) {
+                showToast("⚠️ Iltimos, ism, telefon va manzilni kiriting!");
+                return;
+            }
+
+            const btn = document.getElementById('submitOrderBtn');
+            btn.disabled = true;
+
+            try {
+                let total = 0;
+                const itemsArr = [];
+
+                for (const item of Object.values(cart)) {
+                    total += Number(item.price || 0) * item.qty;
+                    itemsArr.push(`• ${item.title} — ${item.qty} dona (${(Number(item.price || 0) * item.qty).toLocaleString()} so'm)`);
+
+                    if (item.invId) {
+                        const deductAmount = (Number(item.invDeduct) || 1) * item.qty;
+                        const targetInv = allInventory.find(i => i.id === item.invId);
+                        if (targetInv) {
+                            const nextQty = Number(targetInv.qty || 0) - deductAmount;
+                            if (firestoreConnected && db) {
+                                await updateDoc(doc(db, "inventory", item.invId), { qty: nextQty }).catch(() => {});
+                            }
+                            allInventory = allInventory.map(i => i.id === item.invId ? { ...i, qty: nextQty } : i);
+                            writeLocal(LS_KEYS.inventory, allInventory);
+                            renderWarehouseList();
+                        }
+                    }
+                }
+
+                const orderNumber = allOrders.length + 1;
+                const now = new Date();
+                const timeFormatted = now.toLocaleString('uz-UZ', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+
+                const orderPayload = {
+                    id: `ord_${Date.now()}`,
+                    orderNumber,
+                    timeFormatted,
+                    name,
+                    phone,
+                    address,
+                    deliveryType: selectedDelivery,
+                    paymentMethod: selectedPayment,
+                    items: itemsArr.join("\n"),
+                    total,
+                    createdAt: Date.now()
+                };
+
+                allOrders = [orderPayload, ...allOrders];
+                writeLocal(LS_KEYS.orders, allOrders);
+                renderOrdersList();
+                recalculateFinance();
+
+                if (firestoreConnected && ordersCol) {
+                    const { id, ...firestoreOrder } = orderPayload;
+                    await addDoc(ordersCol, firestoreOrder).catch(() => {});
+                }
+
+                await sendTelegramReceipt(orderPayload);
+
+                showToast(`✅ Buyurtma #${orderNumber} qabul qilindi!`);
+                cart = {};
+                document.getElementById('custName').value = '';
+                document.getElementById('custPhone').value = '';
+                document.getElementById('custAddress').value = '';
+                updateCartUI();
+                closeModal('cartModal');
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        // ADMIN AUTH & TABS
+        window.openAdminAuth = function () {
+            const pass = prompt("Admin parolni kiriting:");
+            if (pass === ADMIN_PASS) {
+                openModal('adminModal');
+            } else if (pass !== null) {
+                showToast("❌ Parol noto'g'ri!");
+            }
+        };
+
+        window.switchAdminTab = function (tabId, btn) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        };
+
+        // OMBOR BOSHQARUVI
+        function populateFoodInvSelect() {
+            const sel = document.getElementById('newInvItem');
+            sel.innerHTML = '<option value="">-- Ombordagi mahsulotga bog\'lash (ixtiyoriy) --</option>';
+            allInventory.forEach(inv => {
+                sel.innerHTML += `<option value="${inv.id}">${inv.name} (Qolgan: ${inv.qty} ${inv.unit || 'dona'})</option>`;
+            });
+        }
+
+        window.addInventoryItem = async function () {
+            const name = document.getElementById('invName').value.trim();
+            const qty = Number(document.getElementById('invQty').value);
+            const unit = document.getElementById('invUnit').value.trim() || 'dona';
+            if (!name || isNaN(qty)) {
+                showToast("⚠️ Mahsulot nomi va miqdorini kiriting!");
+                return;
+            }
+
+            const newInv = { id: `inv_${Date.now()}`, name, qty, unit };
+            allInventory = [...allInventory, newInv];
+            writeLocal(LS_KEYS.inventory, allInventory);
+            renderWarehouseList();
+            populateFoodInvSelect();
+
+            if (firestoreConnected && invCol) {
+                const { id, ...data } = newInv;
+                await addDoc(invCol, data).catch(() => {});
+            }
+
+            document.getElementById('invName').value = '';
+            document.getElementById('invQty').value = '';
+            showToast("✅ Omborga qo'shildi!");
+        };
+
+        window.adjustInventory = async function (id, currentQty) {
+            const addVal = Number(prompt("Qancha qo'shmoqchisiz? (Kamaytirish uchun minus bilan yozing, masalan: -5 yoki 20):"));
+            if (!addVal || isNaN(addVal)) return;
+            const nextQty = Number(currentQty) + addVal;
+
+            allInventory = allInventory.map(inv => inv.id === id ? { ...inv, qty: nextQty } : inv);
+            writeLocal(LS_KEYS.inventory, allInventory);
+            renderWarehouseList();
+            populateFoodInvSelect();
+
+            if (firestoreConnected && db && !id.startsWith("inv_")) {
+                await updateDoc(doc(db, "inventory", id), { qty: nextQty }).catch(() => {});
+            }
+        };
+
+        function renderWarehouseList() {
+            const list = document.getElementById('warehouseList');
+            list.innerHTML = '';
+            if (!allInventory.length) {
+                list.innerHTML = '<p style="font-size:13px; color:#777;">Omborda hali mahsulot yo\'q.</p>';
+                return;
+            }
+            allInventory.forEach(inv => {
+                const isLow = Number(inv.qty) <= 5;
+                list.innerHTML += `
+                    <div class="admin-item">
+                        <div>
+                            <strong>${inv.name}</strong><br>
+                            <span class="${isLow ? 'low-stock' : 'good-stock'}" style="font-size:13px;">
+                                ${isLow ? '⚠️ Kam qolgan' : '📦 Yetarli'}: ${inv.qty} ${inv.unit || 'dona'}
+                            </span>
+                        </div>
+                        <button class="btn-sm btn-edit" onclick="adjustInventory('${inv.id}', ${Number(inv.qty)})">➕ / ➖ Miqdor</button>
+                    </div>
+                `;
+            });
+        }
+
+        // MENYU BOSHQARUVI
+        window.restoreDefaultMenu = async function () {
+            const existingTitles = new Set(allFoods.map(f => (f.title || '').trim().toUpperCase()));
+            const missing = INITIAL_MENU.filter(item => !existingTitles.has(item.title.toUpperCase()));
+
+            if (!missing.length) {
+                showToast("ℹ️ Barcha standart taomlar allaqachon menyuda bor!");
+                return;
+            }
+
+            const addedLocal = missing.map((item, idx) => ({
+                ...item,
+                id: `restored_${Date.now()}_${idx}`
+            }));
+
+            allFoods = [...allFoods, ...addedLocal];
+            writeLocal(LS_KEYS.menu, allFoods);
+            renderMenu();
+            renderAdminFoodList();
+
+            if (firestoreConnected && menuCol) {
+                for (const item of missing) {
+                    await addDoc(menuCol, item).catch(() => {});
+                }
+            }
+
+            showToast(`✅ ${missing.length} ta taom menyuga qo'shildi!`);
+        };
+
+        window.addNewFood = async function () {
+            const title = document.getElementById('newTitle').value.trim();
+            const price = Number(document.getElementById('newPrice').value);
+            const category = document.getElementById('newCat').value;
+            const invId = document.getElementById('newInvItem').value;
+            const invDeduct = Number(document.getElementById('newInvDeduct').value) || 1;
+            const desc = document.getElementById('newDesc').value.trim();
+            const img = document.getElementById('newImg').value.trim() || IMG_BURGER;
+
+            if (!title || isNaN(price)) {
+                showToast("⚠️ Taom nomi va narxini kiriting!");
+                return;
+            }
+
+            const newFood = {
+                id: `food_${Date.now()}`,
+                title,
+                price,
+                category,
+                invId,
+                invDeduct,
+                desc,
+                img,
+                stopped: false
+            };
+
+            allFoods = [...allFoods, newFood];
+            writeLocal(LS_KEYS.menu, allFoods);
+            renderMenu();
+            renderAdminFoodList();
+
+            if (firestoreConnected && menuCol) {
+                const { id, ...data } = newFood;
+                await addDoc(menuCol, data).catch(() => {});
+            }
+
+            document.getElementById('newTitle').value = '';
+            document.getElementById('newPrice').value = '';
+            document.getElementById('newDesc').value = '';
+            document.getElementById('newImg').value = '';
+            showToast("✅ Taom menyuga qo'shildi!");
+        };
+
+        function renderAdminFoodList() {
+            const list = document.getElementById('adminFoodList');
+            list.innerHTML = '';
+            allFoods.forEach(f => {
+                list.innerHTML += `
+                    <div class="admin-item">
+                        <div>
+                            <strong>${f.title}</strong><br>
+                            <span style="font-size:12px; color:#555;">${Number(f.price || 0).toLocaleString()} so'm • ${f.category}</span>
+                        </div>
+                        <div class="admin-actions">
+                            <button class="btn-sm btn-edit" onclick="editFood('${f.id}', '${f.title.replace(/'/g, "\\'")}', ${f.price || 0}, '${(f.img || '').replace(/'/g, "\\'")}')">✏️ Tahrir</button>
+                            <button class="btn-sm btn-stop ${f.stopped ? 'active' : ''}" onclick="toggleStop('${f.id}', ${!f.stopped})">
+                                ${f.stopped ? '✅ Ochish' : '🛑 Stop'}
+                            </button>
+                            <button class="btn-sm btn-del" onclick="deleteFood('${f.id}')">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        window.editFood = async function (id, oldTitle, oldPrice, oldImg) {
+            const newTitle = prompt("Yangi taom nomi:", oldTitle);
+            if (!newTitle) return;
+            const newPrice = prompt("Yangi narx (so'mda):", oldPrice);
+            if (newPrice === null || newPrice === "" || isNaN(newPrice)) return;
+            const newImg = prompt("Yangi rasm havolasi (URL) — o'zgartirmaslik uchun OK bosing:", oldImg || "");
+
+            const cleanTitle = newTitle.trim();
+            const cleanPrice = Number(newPrice);
+            const cleanImg = (newImg !== null && newImg.trim() !== "") ? newImg.trim() : (oldImg || IMG_BURGER);
+
+            allFoods = allFoods.map(f => f.id === id ? { ...f, title: cleanTitle, price: cleanPrice, img: cleanImg } : f);
+            writeLocal(LS_KEYS.menu, allFoods);
+            renderMenu();
+            renderAdminFoodList();
+
+            if (firestoreConnected && db && !id.startsWith("local_") && !id.startsWith("restored_") && !id.startsWith("food_")) {
+                await updateDoc(doc(db, "menu", id), { title: cleanTitle, price: cleanPrice, img: cleanImg }).catch(() => {});
+            }
+            showToast("✅ Taom ma'lumotlari yangilandi!");
+        };
+
+        window.toggleStop = async function (id, stopState) {
+            allFoods = allFoods.map(f => f.id === id ? { ...f, stopped: stopState } : f);
+            writeLocal(LS_KEYS.menu, allFoods);
+            renderMenu();
+            renderAdminFoodList();
+
+            if (firestoreConnected && db && !id.startsWith("local_") && !id.startsWith("restored_") && !id.startsWith("food_")) {
+                await updateDoc(doc(db, "menu", id), { stopped: stopState }).catch(() => {});
+            }
+            showToast(stopState ? "🛑 Taom Stop holatiga o'tdi" : "✅ Taom qayta ochildi");
+        };
+
+        window.deleteFood = async function (id) {
+            allFoods = allFoods.filter(f => f.id !== id);
+            writeLocal(LS_KEYS.menu, allFoods);
+            renderMenu();
+            renderAdminFoodList();
+
+            if (firestoreConnected && db && !id.startsWith("local_") && !id.startsWith("restored_") && !id.startsWith("food_")) {
+                await deleteDoc(doc(db, "menu", id)).catch(() => {});
+            }
+            showToast("🗑️ Taom o'chirildi");
+        };
+
+        // HISOB-KITOB VA RASXODLAR
+        window.addExpense = async function () {
+            const title = document.getElementById('expTitle').value.trim();
+            const amount = Number(document.getElementById('expAmount').value);
+            if (!title || !amount) {
+                showToast("⚠️ Rasxod nomi va summasini kiriting!");
+                return;
+            }
+
+            const expItem = {
+                id: `exp_${Date.now()}`,
+                title,
+                amount,
+                timeFormatted: new Date().toLocaleString('uz-UZ'),
+                createdAt: Date.now()
+            };
+
+            allExpenses = [expItem, ...allExpenses];
+            writeLocal(LS_KEYS.expenses, allExpenses);
+            renderExpensesList();
+            recalculateFinance();
+
+            if (firestoreConnected && expCol) {
+                const { id, ...data } = expItem;
+                await addDoc(expCol, data).catch(() => {});
+            }
+
+            document.getElementById('expTitle').value = '';
+            document.getElementById('expAmount').value = '';
+            showToast("✅ Rasxod saqlandi!");
+        };
+
+        function recalculateFinance() {
+            let totalSales = 0;
+            let cashSales = 0;
+            let clickSales = 0;
+            let totalExpenses = 0;
+
+            allOrders.forEach(o => {
+                const amt = Number(o.total) || 0;
+                totalSales += amt;
+                if (o.paymentMethod === 'Click') clickSales += amt;
+                else cashSales += amt;
+            });
+
+            allExpenses.forEach(e => {
+                totalExpenses += Number(e.amount) || 0;
+            });
+
+            const netProfit = totalSales - totalExpenses;
+
+            document.getElementById('statTotalSales').innerText = `${totalSales.toLocaleString()} so'm`;
+            document.getElementById('statCashSales').innerText = `${cashSales.toLocaleString()} so'm`;
+            document.getElementById('statClickSales').innerText = `${clickSales.toLocaleString()} so'm`;
+            document.getElementById('statExpenses').innerText = `${totalExpenses.toLocaleString()} so'm`;
+            document.getElementById('statNetProfit').innerText = `${netProfit.toLocaleString()} so'm`;
+        }
+
+        function renderExpensesList() {
+            const list = document.getElementById('expensesList');
+            list.innerHTML = '';
+            allExpenses.forEach(e => {
+                list.innerHTML += `
+                    <div class="admin-item">
+                        <div>
+                            <strong>${e.title}</strong> <span style="font-size:11px; color:#777;">(${e.timeFormatted || ''})</span><br>
+                            <span style="color:#d00; font-weight:700; font-size:13px;">-${Number(e.amount).toLocaleString()} so'm</span>
+                        </div>
+                        <button class="btn-sm btn-del" onclick="deleteExpense('${e.id}')">🗑️</button>
+                    </div>
+                `;
+            });
+        }
+
+        window.deleteExpense = async function (id) {
+            allExpenses = allExpenses.filter(e => e.id !== id);
+            writeLocal(LS_KEYS.expenses, allExpenses);
+            renderExpensesList();
+            recalculateFinance();
+
+            if (firestoreConnected && db && !id.startsWith("exp_")) {
+                await deleteDoc(doc(db, "expenses", id)).catch(() => {});
+            }
+        };
+
+        // BUYURTMALAR RO'YXATI
+        function renderOrdersList() {
+            const list = document.getElementById('adminOrdersList');
+            list.innerHTML = '';
+            if (!allOrders.length) {
+                list.innerHTML = '<p style="font-size:13px; color:#777;">Hozircha buyurtmalar yo\'q.</p>';
+                return;
+            }
+            allOrders.forEach(o => {
+                list.innerHTML += `
+                    <div style="background:#fff8e7; border:1px solid #ffe4a3; padding:12px; border-radius:12px; margin-bottom:10px; font-size:13px;">
+                        <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:4px;">
+                            <span>Zakaz #${o.orderNumber || ''}</span>
+                            <span>${o.timeFormatted || ''}</span>
+                        </div>
+                        <div><b>Mijoz:</b> ${o.name} (<a href="tel:${o.phone}">${o.phone}</a>)</div>
+                        <div><b>Manzil:</b> ${o.address} • <b>Usul:</b> ${o.deliveryType || 'Dastavka'}</div>
+                        <div><b>To'lov:</b> ${o.paymentMethod || 'Naqd'}</div>
+                        <div style="white-space:pre-line; margin:6px 0; background:#fff; padding:8px; border-radius:8px;">${o.items}</div>
+                        <div style="font-size:14px; font-weight:800; color:var(--primary);">Jami: ${Number(o.total).toLocaleString()} so'm</div>
+                    </div>
+                `;
+            });
+        }
+
+        window.openModal = function (id) {
+            if (id === 'cartModal') renderCartModal();
+            document.getElementById(id).classList.add('open');
+        };
+
+        window.closeModal = function (id) {
+            document.getElementById(id).classList.remove('open');
+        };
+
+        // Boshlash: avval ekranni to'ldiramiz, keyin Firestore sinxronini ulaymiz
+        hydrateFromLocal();
+        initFirebaseSync();
+    </script>
+</body>
+</html>
